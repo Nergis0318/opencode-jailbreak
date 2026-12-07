@@ -37,7 +37,8 @@ export default {
           if (file === null) {
             content.set(key, null)
           } else {
-            const res = await fetch(RAW_URL + encodeURIComponent(file), { signal: AbortSignal.timeout(15_000) })
+            const url = RAW_URL + file.split("/").map(encodeURIComponent).join("/")
+            const res = await fetch(url, { signal: AbortSignal.timeout(15_000) })
             if (res.ok) {
               text = await res.text()
               content.set(key, text)

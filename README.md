@@ -5,9 +5,10 @@ OpenCode V2 plugin: for every model call, picks the file from
 matching the session's model (closest match if there is no exact one) and
 appends it to the system message of the outgoing request.
 
-- Exact/normalized match first (`deepseek-v4.1-flash` → `deepseek-4-1.md`),
-  otherwise the closest file by token overlap (`mistral-large-5` →
-  `Mistral-Large-4.md`). Models sharing no name with any file get nothing.
+- Exact/normalized match first (`deepseek-v4.1-flash` →
+  `DeepSeek/Deepseek 4.1 flash`), otherwise the closest file by token overlap
+  (`mistral-large-5` → `Mistral/Mistral-Large-4.md`). Files live in per-vendor
+  folders; models sharing no name with any file get nothing.
 - The repo tree is refreshed at startup (bundled snapshot as offline fallback);
   file contents are fetched from `raw.githubusercontent.com` once per model and
   cached in memory.

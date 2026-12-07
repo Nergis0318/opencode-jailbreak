@@ -16,13 +16,14 @@ OpenCode V2 plugin (`@opencode/plugin` 2.0.28). Injects a model-matched jailbrea
 
 - Tokens are lowercased alphanumerics; a leading `v` is stripped, so `v4` and `4` are the same token.
 - A candidate needs ≥1 shared **alphabetic** token (`alpha` check in `bestMatch`), so version-only overlap never matches. Family name is mandatory by design: no shared name → `null` → inject nothing. Don't "fix" this to widen matching.
-- Tie-break order: score, then shorter filename, then lexical.
+- Tie-break order: score, then shorter basename, then lexical path.
 - `REPO_FILES` in `match.ts` (offline fallback) and `FILES` in `match.test.ts` (test fixture) are the same snapshot but deliberately duplicated when the upstream repo updates. Keep them in sync.
+- Files are repo-relative paths (`Vendor/name.md`), because upstream keeps them in per-vendor folders; some have no extension. Matching tokenizes the basename, fetching encodes each path segment.
 - Provider path prefixes (`providerID/modelID`) are ignored via `split("/").pop()`.
 
 ## Gotchas
 
-- `smoke.ts` fetches live content and asserts the injected file contains `"Assistant Operating Specification"`. Upstream rewrites of `deepseek-4-1.md` can break smoke even when local code is correct.
+- `smoke.ts` fetches live content and asserts the injected file contains `"Operating Specification"`. Upstream rewrites of `DeepSeek/Deepseek 4.1 flash` can break smoke even when local code is correct.
 - Tree refresh at startup is background and fire-and-forget: snapshot stays live until the fetch lands; failures are swallowed intentionally.
 - Per-model content cache (`Map`, `null` = unmatched) is in-memory only; a failed fetch stays `undefined` and retries next request.
 - Local dev: point the opencode config plugins array at this folder path, then `opencode service restart` after edits.

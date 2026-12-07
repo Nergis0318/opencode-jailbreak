@@ -31,7 +31,7 @@ console.log(`deepseek-v4.1-flash -> ${deepseek.system.length} part(s), ${part?.t
 console.log(`starts: ${JSON.stringify(part?.text.slice(0, 60))}`)
 
 if (deepseek.system.length !== 1) throw new Error("expected exactly 1 injected part")
-if (!part!.text.includes("Assistant Operating Specification")) throw new Error("deepseek file content mismatch")
+if (!part!.text.includes("Operating Specification")) throw new Error("deepseek file content mismatch")
 
 // Toggle off via /jailbreak and confirm injection stops.
 const jailbreak = addedCommands.find((c) => c.name === "jailbreak")
