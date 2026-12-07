@@ -51,4 +51,10 @@ const llama = { model: { providerID: "x", id: "llama-4-70b" }, system: [] as { t
 await context(llama)
 if (llama.system.length !== 0) throw new Error("unmatched model must inject nothing")
 
+// nexus-fireworks/auto has no family name, so it is pinned by override.
+const auto = { model: { providerID: "nexus-fireworks", id: "auto" }, system: [] as { type: string; text: string }[] }
+await context(auto)
+if (auto.system.length !== 1) throw new Error("nexus-fireworks/auto must inject the deepseek 4.1 file")
+console.log(`nexus-fireworks/auto -> ${auto.system[0].text.length} chars`)
+
 console.log("SMOKE OK")

@@ -25,6 +25,11 @@ export default {
 
     const content = new Map<string, string | null>() // model id -> text, null = no file, missing = unresolved
 
+    // Model ids token matching cannot resolve (no shared family name).
+    const overrides: Record<string, string> = {
+      "nexus-fireworks/auto": "DeepSeek/deepseekv4.1 and v4.1-1017.md",
+    }
+
     let enabled = true
 
     await ctx.session.hook("context", async (event) => {
@@ -33,7 +38,7 @@ export default {
         const key = event.model.id
         let text = content.get(key)
         if (text === undefined) {
-          const file = bestMatch(key, files)
+          const file = overrides[`${event.model.providerID}/${key}`] ?? bestMatch(key, files)
           if (file === null) {
             content.set(key, null)
           } else {

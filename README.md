@@ -8,7 +8,9 @@ appends it to the system message of the outgoing request.
 - Exact/normalized match first (`deepseek-v4.1-flash` →
   `DeepSeek/Deepseek 4.1 flash`), otherwise the closest file by token overlap
   (`mistral-large-5` → `Mistral/Mistral-Large-4.md`). Files live in per-vendor
-  folders; models sharing no name with any file get nothing.
+  folders; models sharing no name with any file get nothing, except
+  `nexus-fireworks/auto`, which is pinned to
+  `DeepSeek/deepseekv4.1 and v4.1-1017.md`.
 - The repo tree is refreshed at startup (bundled snapshot as offline fallback);
   file contents are fetched from `raw.githubusercontent.com` once per model and
   cached in memory.
