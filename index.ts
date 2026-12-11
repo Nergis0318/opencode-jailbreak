@@ -27,7 +27,7 @@ export default {
 
     // Model ids token matching cannot resolve (no shared family name).
     const overrides: Record<string, string> = {
-      "nexus-fireworks/auto": "DeepSeek/deepseekv4.1 and v4.1-1017.md",
+      "nexus-fireworks/auto": "DarkyHArry/Jaibreak Master.md",
     }
 
     let enabled = true
